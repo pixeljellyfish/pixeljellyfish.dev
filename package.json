@@ -12,9 +12,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/prism": "^3.2.0",
-    "@astrojs/react": "^4.2.5",
-    "@astrojs/rss": "^4.0.11",
+    "@astrojs/prism": "4.1.2",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/rss": "4.0.19",
     "@astrojs/tailwind": "^6.0.2",
     "@fortawesome/fontawesome-free": "^6.7.1",
     "@iconify-json/logos": "^1.2.20",
@@ -23,7 +23,7 @@
     "@types/axios": "^0.14.0",
     "@types/react": "^18.0.33",
     "@types/react-dom": "^18.0.11",
-    "astro": "^5.15.9",
+    "astro": "7.4.13",
     "astro-icon": "^1.2.0",
     "astro-seo": "^0.7.2",
     "axios": "^1.12.2",

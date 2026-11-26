@@ -3,35 +3,32 @@
 @tailwind utilities;
 
 @layer base {
-    h1 {
-        @apply text-4xl;
-        @apply font-bold;
-    }
-    h2 {
-        @apply text-3xl;
-        @apply font-bold;
-    }
-    h3 {
-        @apply text-2xl;
-        @apply font-bold;
-    }
-    h4 {
-        @apply text-xl;
-        @apply font-semibold;
-    }
-    h5 {
-        @apply text-lg;
-        @apply font-semibold;
-    }
-    h6 {
-        @apply text-sm;
-        @apply font-semibold;
-    }
+h1 {
+    @apply text-4xl font-bold;
+}
+h2 {
+    @apply text-3xl font-bold;
+}
+h3 {
+    @apply text-2xl font-bold;
+}
+h4 {
+    @apply text-xl font-semibold;
+}
+h5 {
+    @apply text-lg font-semibold;
+}
+h6 {
+    @apply text-sm font-semibold;
+}
+p {
+    @apply text-base;
+}
 }
 
 body {
     cursor: none;
-  }
+}
 
 .clip {
     -webkit-background-clip: text;
@@ -42,11 +39,11 @@ body {
 .prose pre {
     @apply bg-gray-50 border border-gray-200 dark:border-gray-700 dark:bg-gray-900;
 }
-  
+
 .prose code {
     @apply text-gray-800 dark:text-gray-200 px-1 py-0.5 border border-gray-100 dark:border-gray-800 rounded-md bg-gray-100 dark:bg-gray-900;
 }
-  
+
 .prose img {
     @apply m-0;
 }
@@ -75,26 +72,15 @@ body {
     @apply text-purple-700 dark:text-purple-600;
 }
 
-.prose a:visited:visited {
-    @apply text-purple-500 dark:text-purple-400 underline;
-}
-
-.prose a:visited:visited:hover {
-    @apply text-purple-600 dark:text-purple-500;
-}
-
-.prose a:visited:visited:active {
-    @apply text-purple-700 dark:text-purple-600;
-}
+/* Removed the invalid :visited:visited rules */
 
 .interactive {
     pointer-events: auto;
-    z-index: 20;
+    z-index: 50;
     position: relative;
-  }
+}
 
-@media (max-width: 800px) {
-    .cstm-footer {
-      flex-direction: row;
-    }
+.cstm-footer {
+    z-index: 50;
+    position: relative;
 }

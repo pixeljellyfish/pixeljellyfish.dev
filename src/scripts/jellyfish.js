@@ -6,7 +6,7 @@
 // The jellyfish and bubbles are animated with random movement and scattering behavior.
 // The code is designed to be used in a web environment with an HTML canvas element.
 class Jellyfish {
-  constructor(x, y, size, color, isFollower = false, canvas) {
+  constructor(x, y, size, color, isFollower = false, bounds) {
     this.x = x;
     this.y = y;
     this.vx = (Math.random() - 0.5) * 2;
@@ -15,7 +15,7 @@ class Jellyfish {
     this.color = color;
     this.isFollower = isFollower;
     this.trail = [];
-    this.canvas = canvas;
+    this.bounds = bounds;
   }
 
   update(mouse, jellyfishList) {
@@ -85,8 +85,8 @@ class Jellyfish {
 
       // Bounce off edges with random direction
       const currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
-      if (this.x < this.size || this.x > this.canvas.width - this.size || 
-          this.y < this.size || this.y > this.canvas.height - this.size) {
+      if (this.x < this.size || this.x > this.bounds.width - this.size ||
+          this.y < this.size || this.y > this.bounds.height - this.size) {
         // Generate a random angle for the new direction
         const randomAngle = Math.random() * 2 * Math.PI;
         // Preserve 80% of the current speed
@@ -94,8 +94,8 @@ class Jellyfish {
         this.vx = Math.cos(randomAngle) * newSpeed;
         this.vy = Math.sin(randomAngle) * newSpeed;
         // Ensure jellyfish stays within bounds
-        this.x = Math.max(this.size, Math.min(this.canvas.width - this.size, this.x));
-        this.y = Math.max(this.size, Math.min(this.canvas.height - this.size, this.y));
+        this.x = Math.max(this.size, Math.min(this.bounds.width - this.size, this.x));
+        this.y = Math.max(this.size, Math.min(this.bounds.height - this.size, this.y));
       }
 
       // Cap velocity magnitude to 2px/frame
@@ -145,19 +145,19 @@ class Jellyfish {
 }
 
 class Bubble {
-  constructor(x, y, radius, canvas) {
+  constructor(x, y, radius, bounds) {
     this.x = x;
     this.y = y;
     this.radius = radius;
     this.vy = -Math.random() * 2 - 1;
-    this.canvas = canvas;
+    this.bounds = bounds;
   }
 
   update() {
     this.y += this.vy;
     if (this.y + this.radius < 0) {
-      this.y = this.canvas.height + this.radius;
-      this.x = Math.random() * this.canvas.width;
+      this.y = this.bounds.height + this.radius;
+      this.x = Math.random() * this.bounds.width;
     }
   }
 
@@ -210,64 +210,81 @@ export function initJellyfishAnimation() {
   canvas.style.zIndex = '10';
   canvas.style.pointerEvents = 'none';
 
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  console.log('Canvas initialized:', canvas.width, canvas.height);
-
-  const mouse = { x: null, y: null };
-
-  window.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
-  });
-
-  window.addEventListener('resize', () => {
+  const bounds = { width: 0, height: 0 };
+  const resizeCanvas = () => {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-  });
+    bounds.width = Math.max(
+      window.innerWidth,
+      document.documentElement.scrollWidth,
+      document.body.scrollWidth
+    );
+    bounds.height = Math.max(
+      window.innerHeight,
+      document.documentElement.scrollHeight,
+      document.body.scrollHeight
+    );
+  };
+  resizeCanvas();
+
+  const mouse = { x: null, y: null };
+  const updateMousePosition = (e) => {
+    mouse.x = e.pageX;
+    mouse.y = e.pageY;
+  };
+  window.addEventListener('mousemove', updateMousePosition);
+  window.addEventListener('resize', resizeCanvas);
+
+  const resizeObserver = new ResizeObserver(resizeCanvas);
+  resizeObserver.observe(document.documentElement);
+  resizeObserver.observe(document.body);
 
   const jellyfishList = [];
   // Mouse-following jellyfish
   jellyfishList.push(new Jellyfish(
-    canvas.width / 2,
-    canvas.height / 2,
+    bounds.width / 2,
+    bounds.height / 2,
     25,
     'rgba(255, 99, 132, 0.8)',
     true,
-    canvas
+    bounds
   ));
   // Random-moving jellyfish
   const colors = ['rgba(100, 149, 237, 0.8)', 'rgba(152, 251, 152, 0.8)', 'rgba(255, 182, 193, 0.8)', 'rgba(135, 206, 250, 0.8)'];
   for (let i = 0; i < 4; i++) {
     jellyfishList.push(new Jellyfish(
-      Math.random() * canvas.width,
-      Math.random() * canvas.height,
+      Math.random() * bounds.width,
+      Math.random() * bounds.height,
       20,
       colors[i],
       false,
-      canvas
+      bounds
     ));
   }
 
   const bubbles = [];
   for (let i = 0; i < 50; i++) {
     const radius = Math.random() * 5 + 2;
-    const x = Math.random() * canvas.width;
-    const y = Math.random() * canvas.height;
-    bubbles.push(new Bubble(x, y, radius, canvas));
+    const x = Math.random() * bounds.width;
+    const y = Math.random() * bounds.height;
+    bubbles.push(new Bubble(x, y, radius, bounds));
   }
 
+  let animationFrameId;
   function animate() {
     if (!ctx) return;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    const scrollY = window.scrollY;
+    ctx.save();
+    ctx.translate(0, -scrollY);
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, bounds.height);
     gradient.addColorStop(0, 'rgb(3, 65, 127)'); // Light color at the top
     gradient.addColorStop(1, 'rgb(3, 3, 34)');   // Dark color at the bottom
     ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, scrollY, bounds.width, canvas.height);
 
     bubbles.forEach((bubble) => {
       bubble.update();
@@ -276,27 +293,27 @@ export function initJellyfishAnimation() {
 
     // First wave layer
     ctx.beginPath();
-    ctx.moveTo(0, canvas.height);
+    ctx.moveTo(0, scrollY + canvas.height);
     const waveAmplitude1 = 15 + Math.sin(Date.now() * 0.0005) * 10;
-    const waveOffsetY1 = canvas.height * 0.8 + Math.sin(Date.now() * 0.0003) * 50;
+    const waveOffsetY1 = scrollY + canvas.height * 0.8 + Math.sin(Date.now() * 0.0003) * 50;
     for (let x = 0; x <= canvas.width; x += 5) {
       const y = waveOffsetY1 + Math.sin((x + Date.now() * 0.001) * 0.01) * waveAmplitude1;
       ctx.lineTo(x, y);
     }
-    ctx.lineTo(canvas.width, canvas.height);
+    ctx.lineTo(canvas.width, scrollY + canvas.height);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
     ctx.fill();
 
     // Second wave layer
     ctx.beginPath();
-    ctx.moveTo(0, canvas.height);
+    ctx.moveTo(0, scrollY + canvas.height);
     const waveAmplitude2 = 10 + Math.sin(Date.now() * 0.0004) * 8;
-    const waveOffsetY2 = canvas.height * 0.82 + Math.sin(Date.now() * 0.0002) * 40;
+    const waveOffsetY2 = scrollY + canvas.height * 0.82 + Math.sin(Date.now() * 0.0002) * 40;
     for (let x = 0; x <= canvas.width; x += 5) {
       const y = waveOffsetY2 + Math.sin((x + Date.now() * 0.0015) * 0.012) * waveAmplitude2;
       ctx.lineTo(x, y);
     }
-    ctx.lineTo(canvas.width, canvas.height);
+    ctx.lineTo(canvas.width, scrollY + canvas.height);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
     ctx.fill();
 
@@ -305,14 +322,17 @@ export function initJellyfishAnimation() {
       jellyfish.draw(ctx);
     });
 
-    requestAnimationFrame(animate);
+    ctx.restore();
+    animationFrameId = requestAnimationFrame(animate);
   }
 
   animate();
 
   return () => {
+    cancelAnimationFrame(animationFrameId);
+    window.removeEventListener('resize', resizeCanvas);
+    window.removeEventListener('mousemove', updateMousePosition);
+    resizeObserver.disconnect();
     canvas.remove();
-    window.removeEventListener('resize', () => {});
-    window.removeEventListener('mousemove', () => {});
   };
 }

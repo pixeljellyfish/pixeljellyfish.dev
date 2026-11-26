@@ -56,16 +56,17 @@ const temp_f = (temp_c * 9) / 5 + 32;
   <SocialIcon name="GitHub" href="https://github.com/Pixel-Fire-Studios" icon="github"/>
 </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-10 interactive">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-x-10 gap-y-6 interactive">
     <MusicCard client:only="react" />
     <DiscordStatus client:only="react" />
   </div>
 
   <!-- Projects -->
-  <h3 class="font-medium mt-12">Projects</h3>
-  <p class="mb-4">
-    These are projects that I have either created or contributed to. I only
-    feature my favorite projects here.
+  <h3 class="font-bold mt-3 interactive text-white">Projects</h3>
+  <p class="mb-4 text-white interactive">
+    These are projects that I have either <span class="text-sky-300">created</span> or 
+    <span class="text-violet-300"> contributed to</span>. I only feature my
+    <span class="text-amber-300"> favorite projects</span> here.
   </p>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -159,72 +160,42 @@ const temp_f = (temp_c * 9) / 5 + 32;
       bgColor="bg-gradient-to-r from-purple-700 to-orange-600"
     />
   </div>
+  
+    <br />
 
-  <br />
-  <br />
+<footer class="cstm-footer mb-5 grid grid-cols-3 items-center px-4 py-3">
+  <!-- Left group -->
+  <div class="flex items-center gap-4 sm:gap-6 justify-self-start">
+    <p class="text-sm text-indigo-400 hover:scale-105 hover:brightness-125 transition-all duration-300 whitespace-nowrap">
+      © 2023 Pixeljellyfish. All rights reserved
+    </p>
+    <p class="text-sm text-emerald-400 hover:scale-105 hover:brightness-125 transition-all duration-300 whitespace-nowrap">
+      Made with
+      <a href="https://astro.build" class="text-[#FF5D01] hover:underline">Astro</a>
+      and
+      <a href="https://tailwindcss.com" class="text-[#38BDF8] hover:underline">Tailwind CSS</a>
+    </p>
+  </div>
 
-  <footer class="cstm-footer mb-5 flex flex-row items-center interactive px-4">
-    <div class="flex space-x-4 sm:space-x-7">
-      <p
-        class="text-sm text-indigo-400 hover:scale-105 hover:brightness-125 transition-all duration-300 cstm-margin-right"
-      >
-        © 2023 Pixeljellyfish. All rights reserved
-      </p>
-      <p
-        class="text-sm text-emerald-400 hover:scale-105 hover:brightness-125 transition-all duration-300"
-      >
-        Made with
-        <a href="https://astro.build" class="text-[#FF5D01] hover:underline">
-          Astro
-        </a>
-        and
-        <a
-          href="https://tailwindcss.com"
-          class="text-[#38BDF8] hover:underline"
-        >
-          Tailwind CSS
-        </a>
-      </p>
-      <div class="flex-1 flex justify-center">
-        <p
-          class="text-sm text-lime-400 hover:scale-105 hover:brightness-125 transition-all duration-300 ml-20"
-        >
-          Designed with
-          <span
-            class="text-purple-600 text-lg animate-[bounce_1s_ease-in-out_infinite] inline-block"
-          >
-            ❤️
-          </span>
-          and <span class="text-red-600">jellyfish magic</span>
-        </p>
-      </div>
-    </div>
+  <!-- Center group -->
+  <p class="text-sm text-lime-400 hover:scale-105 hover:brightness-125 transition-all duration-300 whitespace-nowrap justify-self-center text-center translate-x-12">
+    Designed with
+    <span class="text-purple-600 text-lg animate-[bounce_1s_ease-in-out_infinite] inline-block">❤️</span>
+    and <span class="text-red-600">jellyfish magic</span>
+  </p>
 
-    <div class="flex space-x-4 sm:space-x-7">
-      <p
-        class="text-sm text-rose-400 hover:scale-105 hover:brightness-125 transition-all duration-300 cstm-margin"
-      >
-        Powered by
-        <a
-          href="https://vercel.com"
-          class="text-black dark:text-white hover:underline"
-        >
-          Vercel
-        </a>
-      </p>
-      <p
-        class="text-sm text-violet-400 hover:scale-105 hover:brightness-125 transition-all duration-300 cstm-margin-left"
-      >
-        Hosted on
-        <a
-          href="https://github.com"
-          class="text-[#24292E] dark:text-gray-300 hover:underline"
-        >
-          GitHub
-        </a>
-      </p>
-    </div>
-  </footer>
+  <!-- Right group -->
+  <div class="flex items-center gap-4 sm:gap-6 justify-self-end mr-2">
+    <p class="text-sm text-rose-400 hover:scale-105 hover:brightness-125 transition-all duration-300 whitespace-nowrap">
+      Powered by
+      <a href="https://vercel.com" class="text-black dark:text-white hover:underline">Vercel</a>
+    </p>
+    <p class="text-sm text-violet-400 hover:scale-105 hover:brightness-125 transition-all duration-300 whitespace-nowrap">
+      Hosted on
+      <a href="https://github.com" class="text-[#24292E] dark:text-gray-300 hover:underline">GitHub</a>
+    </p>
+  </div>
+</footer>
 </Layout>
 
 <script>
