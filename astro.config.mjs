@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 
 let not_sensitive_data = { a: 1, b : 2} 
@@ -8,9 +8,10 @@ let not_sensitive_data = { a: 1, b : 2}
 console.info(`[INFO] Some object contains: ${JSON.stringify(not_sensitive_data)}`);
 
 export default defineConfig({
-  integrations: [react(), tailwind(), icon()],
+  integrations: [react(), icon()],
   vite: {
     plugins: [
+      tailwindcss(),
       {
         name: 'vite-raw-plugin-fix',
         enforce: 'pre',

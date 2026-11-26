@@ -1,5 +1,5 @@
 import React from 'react';
-import { SiAstro, SiTypescript, SiJavascript, SiPython, SiHtml5, SiCss } from 'react-icons/si';
+import { SiAstro, SiTypescript, SiJavascript, SiPython, SiHtml5, SiCss3 } from 'react-icons/si';
 import { VscCode } from 'react-icons/vsc';
 
 // Map file extensions to language names
@@ -42,7 +42,7 @@ export const iconMap: { [key: string]: JSX.Element } = {
     jsx: <SiJavascript className="inline-block w-4 h-4 mr-1" />,
     py: <SiPython className="inline-block w-4 h-4 mr-1" />,
     html: <SiHtml5 className="inline-block w-4 h-4 mr-1" />,
-    css: <SiCss className="inline-block w-4 h-4 mr-1" />,
+    css: <SiCss3 className="inline-block w-4 h-4 mr-1" />,
 };
 
 // Function to get file type from filename
